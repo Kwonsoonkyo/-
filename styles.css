@@ -1198,29 +1198,22 @@ a {
   margin: 0;
 }
 
-/* 메인 웨딩 사진 최종 수정 */
-.section-hero {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: auto !important;
+/* 메인 사진만 원본 비율로 표시 */
+.section-hero .hero-image-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: none;
+    overflow: visible;
 }
 
-.hero-image-container {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
-    flex: none !important;
-}
-
-.hero-image {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    object-fit: unset !important;
-    object-position: unset !important;
-    transform: none !important;
-    animation: none !important;
+.section-hero .hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+    transform: none;
+    animation: none;
 }
