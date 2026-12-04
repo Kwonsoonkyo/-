@@ -1197,3 +1197,30 @@ a {
   word-break: keep-all;
   margin: 0;
 }
+
+/* 메인 웨딩 사진 최종 수정 */
+.section-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: auto !important;
+}
+
+.hero-image-container {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: none !important;
+}
+
+.hero-image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: unset !important;
+    object-position: unset !important;
+    transform: none !important;
+    animation: none !important;
+}
