@@ -90,13 +90,12 @@ const CONFIG = {
   accounts: {
     groom: [
       { role: "신랑", bank: "카카오뱅크", number: "3333-12-9049685" },
-      { role: "아버지", bank: "농협은행", number: "000-00-000000" },
-      { role: "어머니", bank: "국민은행", number: "000-00-000000" }
+      { role: "아버지", bank: "농협은행", number: "207081-51-033467" },
+      { role: "어머니", bank: "국민은행", number: "670125-01-006155" }
     ],
     bride: [
-      { role: "신부", bank: "OO은행", number: "00000-0000-00" },
-      { role: "아버지", bank: "OO은행", number: "000000-00-000000" },
-      { role: "어머니", bank: "OO은행", number: "000-00-000000-0" }
+      { role: "신부", bank: "우리은행", number: "1002-047-477767" },
+      { role: "어머니", bank: "하나은행", number: "283-910185-08207" }
     ]
   },
 
