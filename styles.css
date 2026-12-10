@@ -1217,3 +1217,34 @@ a {
     transform: none;
     animation: none;
 }
+
+/* 모바일 가로 슬라이드 갤러리 */
+@media screen and (max-width: 767px) {
+
+    .gallery-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - 10px) / 2);
+        grid-template-columns: unset;
+        gap: 10px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: none;
+        padding-bottom: 10px;
+    }
+
+    .gallery-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-item {
+        width: 100%;
+        scroll-snap-align: start;
+    }
+}
