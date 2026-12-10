@@ -1218,25 +1218,20 @@ a {
     animation: none;
 }
 
-/* 모바일 갤러리 가로 슬라이드 강제 적용 */
+/* 모바일 갤러리 가로 슬라이드 */
 @media screen and (max-width: 767px) {
 
     #galleryGrid {
-        display: grid !important;
-
-        grid-template-columns: unset !important;
-        grid-template-rows: 1fr !important;
-
-        grid-auto-flow: column !important;
-        grid-auto-columns: calc((100% - 12px) / 2) !important;
-        grid-auto-rows: unset !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
 
         gap: 12px !important;
+        width: 100% !important;
 
         overflow-x: auto !important;
         overflow-y: hidden !important;
 
-        width: 100% !important;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
@@ -1249,8 +1244,10 @@ a {
     }
 
     #galleryGrid .gallery-item {
-        width: 100% !important;
-        min-width: 0 !important;
+        flex: 0 0 calc((100% - 12px) / 2) !important;
+        width: calc((100% - 12px) / 2) !important;
+        min-width: calc((100% - 12px) / 2) !important;
+
         scroll-snap-align: start;
     }
 }
