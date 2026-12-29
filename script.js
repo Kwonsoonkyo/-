@@ -355,15 +355,22 @@
      Gallery Section
      ═══════════════════════════════════════════ */
 
-  let galleryImagesList = [];
+  // Update this list when adding, removing, or reordering gallery photos.
+  const GALLERY_IMAGES = [
+    'images/gallery/1.jpg',
+    'images/gallery/2.jpg',
+    'images/gallery/3.jpg',
+    'images/gallery/4.jpg',
+    'images/gallery/5.jpg',
+    'images/gallery/6.jpg',
+    'images/gallery/7.jpg',
+    'images/gallery/8.jpg',
+    'images/gallery/9.jpg',
+    'images/gallery/10.jpg',
+  ];
 
   function initGallery(galleryImages) {
-    galleryImagesList = galleryImages;
     const grid = $('#galleryGrid');
-
-    // Remove loading placeholder
-    const placeholder = grid.querySelector('.loading-placeholder');
-    if (placeholder) placeholder.remove();
 
     if (galleryImages.length === 0) {
       const section = $('#gallerySection');
@@ -612,14 +619,11 @@
      Loading Placeholders
      ═══════════════════════════════════════════ */
 
-  function showLoadingPlaceholders() {
+  function showStoryLoadingPlaceholder() {
     const placeholderHTML = '<div class="loading-placeholder"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>';
 
     const storyPhotos = $('#storyPhotos');
-    const galleryGrid = $('#galleryGrid');
-
     if (storyPhotos) storyPhotos.innerHTML = placeholderHTML;
-    if (galleryGrid) galleryGrid.innerHTML = placeholderHTML;
   }
 
   /* ═══════════════════════════════════════════
@@ -689,8 +693,7 @@
     initCountdown();
     initCalendar();
 
-    // Show loading placeholders while detecting images
-    showLoadingPlaceholders();
+    showStoryLoadingPlaceholder();
 
     // Init sections that don't depend on image detection
     initPhotoViewer();
@@ -703,15 +706,8 @@
     // Start petal animation
     initPetals();
 
-    // Auto-detect story and gallery images in parallel
-    const [storyImages, galleryImages] = await Promise.all([
-      loadImagesFromFolder('story'),
-      loadImagesFromFolder('gallery')
-    ]);
-
-    // Render sections with discovered images
-    initStory(storyImages);
-    initGallery(galleryImages);
+    initGallery(GALLERY_IMAGES);
+    initStory(await loadImagesFromFolder('story'));
   }
 
   if (document.readyState === 'loading') {
